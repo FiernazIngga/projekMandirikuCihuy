@@ -1,77 +1,115 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="A simple landing page announcing a new website deployed on a cloud VPS.">
-  <title>My New VPS — Successfully Deployed</title>
-  <style>
-    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2e; --line:#26364d; --muted:#a9b8cc; --blue:#72a9ff; --green:#4ade80; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 18px;
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-      color:#f4f7fb; background:radial-gradient(ellipse at 50% 0%,#1a3152 0%,var(--bg) 55%);
-    }
-    main { width:min(760px,100%); }
-    .top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
-    .logo { width:36px; height:36px; display:grid; place-items:center; border:1px solid #35547d; border-radius:11px; color:var(--blue); background:#14243b; }
-    .status { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid #246344; border-radius:999px; color:#9bf0b9; background:#10291f; font-size:12px; font-weight:650; }
-    .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px #4ade8080; }
-    .hero { padding:clamp(28px,7vw,58px) clamp(22px,6vw,52px); border:1px solid var(--line); border-radius:24px; background:linear-gradient(145deg,#142238,#101a2a 65%); box-shadow:0 24px 80px #0005; }
-    .eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:750; }
-    h1 { margin:14px 0 12px; font-size:clamp(38px,8vw,64px); line-height:1.04; letter-spacing:-2.5px; }
-    h1 span { color:var(--blue); }
-    .intro { max-width:560px; color:var(--muted); font-size:16px; line-height:1.75; }
-    .specs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:34px; }
-    .spec { padding:17px 15px; border:1px solid var(--line); border-radius:14px; background:#0c1727a8; }
-    .value { font-size:clamp(19px,3vw,25px); font-weight:750; letter-spacing:-.7px; }
-    .label { margin-top:6px; color:var(--muted); font-size:12px; }
-    .note { display:flex; align-items:center; gap:11px; margin-top:22px; padding:15px 17px; border:1px solid #24543d; border-radius:13px; background:#10271e; color:#c9f7d8; font-size:13px; }
-    .check { display:grid; place-items:center; flex:0 0 25px; width:25px; height:25px; border-radius:50%; background:#1b5939; color:#9bf0b9; font-weight:800; }
-    footer { margin-top:22px; color:#8192a9; text-align:center; font-size:12px; }
-    @media (max-width:600px) { .specs { grid-template-columns:repeat(2,1fr); } .top { align-items:flex-start; } h1 { letter-spacing:-1.5px; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Flower For You</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <main>
-    <header class="top">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">▣</div>
-        <span>FINZ'S VPS</span>
-      </div>
-      <div class="status">
-        <span class="dot"></span> ONLINE
-      </div>
-    </header>
 
-    <section class="hero">
-      <div class="eyebrow">A little home on the cloud</div>
+    <div class="background">
+        <div class="sparkle"></div>
+    </div>
 
-      <h1>Hai, ini <span>VPS-ku!</span></h1>
+    <main class="container">
 
-      <p class="intro">
-        Perkenalkan, aku VPS milik Finz.
-        Senang akhirnya bisa online dan menjadi bagian dari perjalanan
-        baru ini. Salam kenal yaaaa! 👋
-      </p>
+        <div class="intro" id="intro">
+            <p class="subtitle">A LITTLE SURPRISE FOR YOU</p>
+            <h1>Someone deserves flowers today.</h1>
+            <p class="description">
+                Write your name and receive a little surprise.
+            </p>
 
-      <div class="note">
-        <span class="check">✓</span>
-        <span>
-          <strong>I'm online!</strong>
-          Senang bisa menyapa kamu dari server milik Finz.
-        </span>
-      </div>
-    </section>
+            <div class="input-area">
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Enter your name..."
+                    maxlength="25"
+                    autocomplete="off"
+                >
+                <button id="openButton">Open My Gift ✿</button>
+            </div>
 
-    <footer>
-      Made with ☕ by Finz · Hosted on Ubuntu 24.04 LTS
-    </footer>
-  </main>
+            <p class="hint">Made with love, just for you ♡</p>
+        </div>
+
+        <div class="surprise hidden" id="surprise">
+
+            <p class="surprise-subtitle">
+                A LITTLE GIFT FOR
+            </p>
+
+            <div class="flower-garden" id="flowerGarden">
+
+                <div class="flower flower-one">
+                    <div class="stem"></div>
+                    <div class="bloom">
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <div class="center"></div>
+                    </div>
+                </div>
+
+                <div class="flower flower-two">
+                    <div class="stem"></div>
+                    <div class="bloom">
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <div class="center"></div>
+                    </div>
+                </div>
+
+                <div class="flower flower-three">
+                    <div class="stem"></div>
+                    <div class="bloom">
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <div class="center"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="envelope-scene">
+
+                <div class="letter" id="letter">
+                    <div class="letter-content">
+                        <span class="small-heart">♡</span>
+                        <h2 id="recipientName">Your Name</h2>
+                        <p>You deserve all the beautiful things in life.</p>
+                        <span class="letter-flower">✿</span>
+                    </div>
+                </div>
+
+                <div class="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-heart">♡</div>
+                </div>
+
+            </div>
+
+            <p class="message" id="message">
+                Just like these flowers, may your days always bloom.
+            </p>
+
+            <button class="again-button" id="againButton">
+                Give another flower ↻
+            </button>
+
+        </div>
+
+    </main>
+
+    <div class="petals" id="petals"></div>
+
+    <script src="script.js"></script>
 </body>
-</html>
 </html>
