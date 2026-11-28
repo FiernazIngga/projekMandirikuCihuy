@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="A simple landing page announcing a new website deployed on a cloud VPS.">
+  <title>My New VPS — Successfully Deployed</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2e; --line:#26364d; --muted:#a9b8cc; --blue:#72a9ff; --green:#4ade80; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 18px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:#f4f7fb; background:radial-gradient(ellipse at 50% 0%,#1a3152 0%,var(--bg) 55%);
+    }
+    main { width:min(760px,100%); }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+    .logo { width:36px; height:36px; display:grid; place-items:center; border:1px solid #35547d; border-radius:11px; color:var(--blue); background:#14243b; }
+    .status { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid #246344; border-radius:999px; color:#9bf0b9; background:#10291f; font-size:12px; font-weight:650; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px #4ade8080; }
+    .hero { padding:clamp(28px,7vw,58px) clamp(22px,6vw,52px); border:1px solid var(--line); border-radius:24px; background:linear-gradient(145deg,#142238,#101a2a 65%); box-shadow:0 24px 80px #0005; }
+    .eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:750; }
+    h1 { margin:14px 0 12px; font-size:clamp(38px,8vw,64px); line-height:1.04; letter-spacing:-2.5px; }
+    h1 span { color:var(--blue); }
+    .intro { max-width:560px; color:var(--muted); font-size:16px; line-height:1.75; }
+    .specs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:34px; }
+    .spec { padding:17px 15px; border:1px solid var(--line); border-radius:14px; background:#0c1727a8; }
+    .value { font-size:clamp(19px,3vw,25px); font-weight:750; letter-spacing:-.7px; }
+    .label { margin-top:6px; color:var(--muted); font-size:12px; }
+    .note { display:flex; align-items:center; gap:11px; margin-top:22px; padding:15px 17px; border:1px solid #24543d; border-radius:13px; background:#10271e; color:#c9f7d8; font-size:13px; }
+    .check { display:grid; place-items:center; flex:0 0 25px; width:25px; height:25px; border-radius:50%; background:#1b5939; color:#9bf0b9; font-weight:800; }
+    footer { margin-top:22px; color:#8192a9; text-align:center; font-size:12px; }
+    @media (max-width:600px) { .specs { grid-template-columns:repeat(2,1fr); } .top { align-items:flex-start; } h1 { letter-spacing:-1.5px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand"><div class="logo" aria-hidden="true">▣</div><span>VPS DEPLOYMENT</span></div>
+      <div class="status"><span class="dot"></span> ONLINE</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">A new beginning on the cloud</div>
+      <h1>Hello, <span>World!</span></h1>
+      <p class="intro">
+        This is a new website, successfully deployed on a brand-new Cloud VPS.
+        A small project, running on my own server and ready to grow.
+      </p>
+      <div class="specs" aria-label="VPS specifications">
+        <div class="spec"><div class="value">1 vCPU</div><div class="label">Processor</div></div>
+        <div class="spec"><div class="value">1 GB</div><div class="label">Memory</div></div>
+        <div class="spec"><div class="value">15 GB</div><div class="label">NVMe storage</div></div>
+        <div class="spec"><div class="value">1 Gbps</div><div class="label">Network speed</div></div>
+      </div>
+      <div class="note"><span class="check">✓</span><span><strong>Deployment milestone:</strong> My new VPS is up and running.</span></div>
+    </section>
+    <footer>Built with HTML &amp; CSS · Hosted on Ubuntu 24.04 LTS</footer>
+  </main>
+</body>
+</html>
